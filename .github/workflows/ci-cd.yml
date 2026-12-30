@@ -39,3 +39,14 @@ jobs:
 
       - name: Build Docker Image
         run: docker build -t autoops-demo:ci ./app
+
+      - name: Trivy Docker Image Scan
+        uses: aquasecurity/trivy-action@0.35.0
+        with:
+            image-ref: autoops-demo:ci
+            scan-type: image
+            scanners: vuln
+            severity: HIGH,CRITICAL
+            ignore-unfixed: true
+            exit-code: '1'  
+
