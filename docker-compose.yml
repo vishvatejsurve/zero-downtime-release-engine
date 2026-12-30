@@ -1,14 +1,14 @@
 
 services:
   app-blue:
-    image: autoops-demo:day1
+    image: autoops-demo:${IMAGE_TAG:-day1}
     container_name: app-blue
     restart: unless-stopped
     networks:
       - autoops
 
   app-green:
-    image: autoops-demo:day1
+    image: autoops-demo:${IMAGE_TAG:-day1}
     container_name: app-green
     restart: unless-stopped
     networks:
