@@ -14,11 +14,11 @@ RUN mvn clean package -DskipTests
 
 
 # Stage 2: Run the application
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:21-jre
 
 WORKDIR /app
 
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+RUN groupadd --system appgroup && useradd --system --gid appgroup appuser
 
 COPY --from=build /build/target/autoops-demo-1.0.0.jar app.jar
 
