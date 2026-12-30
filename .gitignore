@@ -1,0 +1,9 @@
+
+app/target/
+.env
+*.log
+.idea/
+.vscode/
+.DS_Store
+
+

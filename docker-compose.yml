@@ -1,0 +1,15 @@
+
+services:
+  app:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+
+    image: autoops-demo:day1
+
+    container_name: autoops-demo
+
+    ports:
+      - "8080:8080"
+
+    restart: unless-stopped
