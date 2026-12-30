@@ -16,6 +16,13 @@ RUN mvn clean package -DskipTests
 # Stage 2: Run the application
 FROM eclipse-temurin:21-jre
 
+RUN rm -f /usr/bin/pebble
+
+
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 RUN groupadd --system appgroup && useradd --system --gid appgroup appuser
